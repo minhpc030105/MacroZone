@@ -22,7 +22,7 @@ export const searchFoods = async (query: string): Promise<FoodItem[]> => {
     const params = new URLSearchParams({
       query: englishQuery,
       dataType: 'Foundation,SR Legacy',
-      api_key: 'DEMO_KEY',
+      api_key: 'SbaEcBPedNvgC2y6QknRkZfWlyXflvRYiu2nMMRF',
       pageSize: '10',
     });
 
