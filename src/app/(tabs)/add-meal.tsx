@@ -1,3 +1,4 @@
+
 import {
   calculateMacros,
   FoodItem,
@@ -21,7 +22,7 @@ import {
   View,
 } from 'react-native';
 
-type Step = 'search' | 'amount';
+type Step = 'search' | 'amount';            // only those exact string values are allowed
 
 export default function AddMealScreen() {
   const [query, setQuery] = useState('');
@@ -293,3 +294,17 @@ const styles = StyleSheet.create({
   backBtn: { marginTop: 16, alignItems: 'center', marginBottom: 40 },
   backBtnText: { color: colors.textSecondary, fontSize: 14 },
 });
+/*Search food
+      ↓
+Choose a food
+      ↓
+Load serving sizes
+      ↓
+Choose portion & quantity
+      ↓
+Calculate macros
+      ↓
+Save meal
+      ↓
+Return Home
+*/

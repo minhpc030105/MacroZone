@@ -23,7 +23,7 @@ export const searchFoods = async (query: string): Promise<FoodItem[]> => {
       query: englishQuery,
       dataType: 'Foundation,SR Legacy',
       api_key: 'SbaEcBPedNvgC2y6QknRkZfWlyXflvRYiu2nMMRF',
-      pageSize: '10',
+      pageSize: '100',
     });
 
     const response = await fetch(`https://api.nal.usda.gov/fdc/v1/foods/search?${params}`);
@@ -59,18 +59,18 @@ export const getFoodPortions = async (fdcId: number): Promise<FoodPortion[]> => 
     const response = await fetch(
       `https://api.nal.usda.gov/fdc/v1/food/${fdcId}?api_key=SbaEcBPedNvgC2y6QknRkZfWlyXflvRYiu2nMMRF`
     );
-    const data = await response.json();
-
-    const portions: FoodPortion[] = (data.foodPortions || [])
+    const data = await response.json();                 //TypeScript
+   
+    const portions: FoodPortion[] = (data.foodPortions || [])         //not data.foods
       .filter((p: any) => p.gramWeight)
       .map((p: any) => {
-        const unitName = p.measureUnit?.name?.toLowerCase();
-        const modifier = p.modifier ? `, ${p.modifier}` : '';
+        const unitName = p.measureUnit?.name?.toLowerCase();      //suppose exist, no $ would crash if
+        const modifier = p.modifier ? `, ${p.modifier}` : '';    //'small' -> ', small'
         const label =
           unitName && unitName !== 'undetermined'
             ? `1 ${unitName}${modifier}`
             : `1 serving${modifier}`;
-        return { id: p.id, label, grams: p.gramWeight / (p.amount || 1) };
+        return { id: p.id, label, grams: p.gramWeight / (p.amount || 1) };      //2 slice 60g -> 1 slice 30 g
       });
 
     return [{ id: -1, label: 'Grams (custom)', grams: 1 }, ...portions];
